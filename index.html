@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finan-as | Gestão Financeira</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>Finan-as</h1>
+      <p class="subtitle">Controle suas receitas, despesas e metas financeiras por mês.</p>
+    </header>
+
+    <main class="container grid">
+      <section class="card" aria-labelledby="mes-titulo">
+        <h2 id="mes-titulo">Mês de referência</h2>
+        <label for="monthPicker">Selecione o mês</label>
+        <input id="monthPicker" type="month" />
+      </section>
+
+      <section class="card" aria-labelledby="lancamentos-titulo">
+        <h2 id="lancamentos-titulo">Novo lançamento</h2>
+        <form id="entryForm">
+          <label for="entryType">Tipo</label>
+          <select id="entryType" required>
+            <option value="income">Receita</option>
+            <option value="expense">Despesa</option>
+          </select>
+
+          <label for="entryDescription">Descrição</label>
+          <input id="entryDescription" type="text" placeholder="Ex: Salário" required />
+
+          <label for="entryAmount">Valor (R$)</label>
+          <input id="entryAmount" type="number" min="0" step="0.01" required />
+
+          <button type="submit">Adicionar lançamento</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="objetivo-titulo">
+        <h2 id="objetivo-titulo">Objetivo financeiro</h2>
+        <form id="goalForm">
+          <label for="goalName">Nome da meta</label>
+          <input id="goalName" type="text" placeholder="Ex: Reserva de emergência" required />
+
+          <label for="goalTarget">Valor alvo (R$)</label>
+          <input id="goalTarget" type="number" min="0" step="0.01" required />
+
+          <button type="submit">Salvar objetivo</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="resumo-titulo">
+        <h2 id="resumo-titulo">Resumo do mês</h2>
+        <div class="summary-grid">
+          <article>
+            <span>Receitas</span>
+            <strong id="totalIncome">R$ 0,00</strong>
+          </article>
+          <article>
+            <span>Despesas</span>
+            <strong id="totalExpense">R$ 0,00</strong>
+          </article>
+          <article>
+            <span>Saldo</span>
+            <strong id="balance">R$ 0,00</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="lista-titulo">
+        <h2 id="lista-titulo">Lançamentos</h2>
+        <ul id="entriesList" class="entries-list"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="metas-titulo">
+        <h2 id="metas-titulo">Metas do mês</h2>
+        <ul id="goalsList" class="goals-list"></ul>
+      </section>
+    </main>
+
+    <template id="entryTemplate">
+      <li class="entry-item">
+        <div>
+          <p class="entry-description"></p>
+          <small class="entry-type"></small>
+        </div>
+        <div class="entry-actions">
+          <span class="entry-amount"></span>
+          <button class="ghost danger" type="button">Remover</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="goalTemplate">
+      <li class="goal-item">
+        <div>
+          <p class="goal-name"></p>
+          <small class="goal-progress-text"></small>
+        </div>
+        <div class="goal-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div class="goal-progress-fill"></div>
+        </div>
+        <button class="ghost danger" type="button">Remover</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
