@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f7fb;
+  --card: #ffffff;
+  --text: #14213d;
+  --muted: #5c6b8a;
+  --income: #137c4d;
+  --expense: #b42318;
+  --primary: #2563eb;
+  --border: #d8e1ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+}
+
+header {
+  padding: 2rem 0 1rem;
+}
+
+h1 {
+  margin: 0;
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  padding-bottom: 2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.04);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+label,
+input,
+select,
+button {
+  display: block;
+  width: 100%;
+}
+
+label {
+  margin: 0.6rem 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+input,
+select,
+button {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: 0;
+  cursor: pointer;
+  margin-top: 0.9rem;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+.summary-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.summary-grid article {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.entries-list,
+.goals-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.entry-item,
+.goal-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.entry-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.entry-description,
+.goal-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.entry-type,
+.goal-progress-text {
+  color: var(--muted);
+}
+
+.entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.entry-amount[data-kind='income'] {
+  color: var(--income);
+}
+
+.entry-amount[data-kind='expense'] {
+  color: var(--expense);
+}
+
+.ghost {
+  margin-top: 0;
+  width: auto;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.8rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.danger {
+  color: var(--expense);
+  border-color: #f2c4c1;
+}
+
+.goal-progress {
+  height: 10px;
+  background: #e9eef8;
+  border-radius: 999px;
+  margin: 0.65rem 0;
+  overflow: hidden;
+}
+
+.goal-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  width: 0;
+}
